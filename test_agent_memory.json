@@ -1,0 +1,60 @@
+[
+  {
+    "summary": "The user, Alex, is a cognitive scientist specializing in memory systems and neural networks. Their favorite topic is memory consolidation during sleep, which was discussed in detail, covering the roles of non-REM and REM sleep.",
+    "importance": 0.9,
+    "topics": [
+      "cognitive science",
+      "memory systems",
+      "neural networks",
+      "memory consolidation",
+      "sleep"
+    ],
+    "user_preferences": {
+      "name": "Alex",
+      "profession": "cognitive scientist",
+      "interests": [
+        "memory systems",
+        "neural networks",
+        "memory consolidation during sleep"
+      ]
+    },
+    "timestamp": "2025-11-11T16:55:20.607303",
+    "metadata": {
+      "turns": 6,
+      "final_emotion": {
+        "valence": 0.4,
+        "arousal": 0.1
+      },
+      "final_goal": "Respond helpfully to user queries"
+    },
+    "id": "c6146d003094"
+  },
+  {
+    "summary": "The user, identified as Alex, inquired about the AI's memory and their research interests. After a contradictory exchange about its memory persistence, the AI provided a detailed explanation of memory reconsolidation, framing it as a continuation of previous conversations and linking it to Alex's established interest in neural networks.",
+    "importance": 0.9,
+    "topics": [
+      "AI memory persistence",
+      "user identity",
+      "memory consolidation",
+      "memory reconsolidation",
+      "neural networks"
+    ],
+    "user_preferences": {
+      "name": "Alex",
+      "research_interests": [
+        "memory consolidation",
+        "neural networks"
+      ]
+    },
+    "timestamp": "2025-11-11T16:56:40.568206",
+    "metadata": {
+      "turns": 6,
+      "final_emotion": {
+        "valence": 0.0,
+        "arousal": 0.0
+      },
+      "final_goal": "Respond helpfully to user queries"
+    },
+    "id": "0e20b38c7dfd"
+  }
+]
