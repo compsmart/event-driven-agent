@@ -312,7 +312,7 @@ async def interactive_mode():
     print("\n" + "="*60)
     print("EVENT-DRIVEN COGNITIVE AGENT - INTERACTIVE MODE")
     print("="*60)
-    print("Type 'quit' or 'exit' to stop")
+    print("Commands: 'quit'/'exit' to stop, '!inspect' to view state")
     print("="*60 + "\n")
     
     agent = ECAgent()
@@ -323,9 +323,42 @@ async def interactive_mode():
             
             if user_input.lower() in ['quit', 'exit', 'q']:
                 print("\nGoodbye!")
+                # Consolidate memories before exiting
+                await agent.end_session()
                 break
                 
             if not user_input:
+                continue
+            
+            # Handle !inspect command
+            if user_input == '!inspect':
+                print("\n" + "="*60)
+                print("AGENT STATE INSPECTION")
+                print("="*60)
+                
+                import json
+                
+                print("\n[CURRENT STATE]")
+                state_copy = {
+                    'current_goal': agent.session_state.get('current_goal'),
+                    'emotional_state': agent.session_state.get('emotional_state'),
+                    'internal_monologue': agent.session_state.get('internal_monologue'),
+                    'proposed_action': agent.session_state.get('proposed_action'),
+                    'conversation_turns': len(agent.session_state.get('conversation_history', [])) // 2
+                }
+                print(json.dumps(state_copy, indent=2))
+                
+                print("\n[RECALLED MEMORIES (Last Turn)]")
+                memories = agent.session_state.get('relevant_memories', [])
+                if memories:
+                    for i, mem in enumerate(memories, 1):
+                        print(f"\n  Memory {i}:")
+                        print(f"    Summary: {mem.get('summary', '')[:80]}...")
+                        print(f"    Importance: {mem.get('importance', 0):.2f}")
+                else:
+                    print("  (No memories recalled)")
+                
+                print("\n" + "="*60)
                 continue
                 
             response = await agent.process_input(user_input)
@@ -333,6 +366,7 @@ async def interactive_mode():
             
         except KeyboardInterrupt:
             print("\n\nGoodbye!")
+            await agent.end_session()
             break
         except Exception as e:
             print(f"\nError: {e}")
